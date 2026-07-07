@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuShift - Chuyển Đổi PDF Sang Word Miễn Phí & Chất Lượng Cao</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background Elements for Premium Aura Effect -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon-wrapper">
+                    <i data-lucide="file-text" class="logo-icon-pdf"></i>
+                    <i data-lucide="arrow-right-left" class="logo-icon-arrow"></i>
+                    <i data-lucide="file-digit" class="logo-icon-word"></i>
+                </div>
+                <span class="logo-text">Docu<span class="highlight">Shift</span></span>
+            </div>
+            <div class="header-badge">Phiên Bản Local</div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <div class="main-card">
+                <!-- Step 1: Upload Zone -->
+                <div id="upload-state" class="state-container active">
+                    <div class="info-section">
+                        <h1>Chuyển đổi PDF sang Word</h1>
+                        <p>Giữ nguyên định dạng văn bản, hình ảnh và bố cục bảng biểu với độ chính xác cao nhất.</p>
+                    </div>
+
+                    <div id="drop-zone" class="drop-zone">
+                        <input type="file" id="file-input" accept=".pdf" class="file-input">
+                        <div class="drop-zone-content">
+                            <div class="upload-icon-container">
+                                <i data-lucide="upload-cloud" class="upload-icon"></i>
+                            </div>
+                            <h3>Kéo & thả tệp PDF vào đây</h3>
+                            <p class="or-divider">hoặc</p>
+                            <button type="button" class="btn btn-secondary select-file-btn">Chọn tệp từ máy tính</button>
+                            <p class="file-limit">Định dạng hỗ trợ: .pdf | Dung lượng tối đa: 16 MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: File Selected / Ready to Convert -->
+                <div id="selected-state" class="state-container">
+                    <div class="state-header">
+                        <h2>Tệp đã được chọn</h2>
+                        <p>Nhấp vào nút bên dưới để bắt đầu quá trình chuyển đổi cấu trúc bố cục.</p>
+                    </div>
+
+                    <div class="file-preview-card">
+                        <div class="file-icon-box pdf">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div class="file-details">
+                            <span id="file-name" class="file-name">tailieu.pdf</span>
+                            <span id="file-size" class="file-size">2.4 MB</span>
+                        </div>
+                        <button id="remove-file-btn" class="remove-btn" title="Hủy chọn tệp">
+                            <i data-lucide="x"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="ocr-option-container">
+                        <label class="ocr-checkbox-label">
+                            <input type="checkbox" id="ocr-checkbox">
+                            <span class="ocr-checkbox-custom"></span>
+                            <span class="ocr-checkbox-text">Chế độ OCR (Dành cho tài liệu scan ảnh)</span>
+                        </label>
+                    </div>
+
+                    <div class="action-section">
+                        <button id="convert-btn" class="btn btn-primary btn-glow">
+                            <i data-lucide="refresh-cw" class="btn-icon"></i>
+                            <span>Bắt đầu chuyển đổi</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Converting Progress -->
+                <div id="progress-state" class="state-container">
+                    <div class="progress-header">
+                        <h2>Đang xử lý tài liệu</h2>
+                        <p>Quá trình này có thể mất vài giây tùy thuộc vào độ dài của tệp PDF.</p>
+                    </div>
+
+                    <div class="progress-visual">
+                        <div class="spinner-container">
+                            <div class="double-spinner"></div>
+                            <div class="spinner-core">
+                                <i data-lucide="cpu" class="processing-icon animate-pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step progress tracker -->
+                    <div class="progress-steps">
+                        <div class="progress-step" id="step-upload">
+                            <div class="step-indicator">
+                                <i data-lucide="check" class="step-check"></i>
+                                <span class="step-num">1</span>
+                            </div>
+                            <span class="step-label">Tải tệp lên server</span>
+                        </div>
+                        <div class="progress-step" id="step-read">
+                            <div class="step-indicator">
+                                <i data-lucide="check" class="step-check"></i>
+                                <span class="step-num">2</span>
+                            </div>
+                            <span class="step-label">Đọc cấu trúc PDF</span>
+                        </div>
+                        <div class="progress-step" id="step-layout">
+                            <div class="step-indicator">
+                                <i data-lucide="check" class="step-check"></i>
+                                <span class="step-num">3</span>
+                            </div>
+                            <span class="step-label">Tái thiết lập bố cục và bảng</span>
+                        </div>
+                        <div class="progress-step" id="step-write">
+                            <div class="step-indicator">
+                                <i data-lucide="check" class="step-check"></i>
+                                <span class="step-num">4</span>
+                            </div>
+                            <span class="step-label">Xuất tài liệu Word (.docx)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Success & Download -->
+                <div id="success-state" class="state-container">
+                    <div class="success-header">
+                        <div class="success-badge-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h2>Chuyển đổi thành công!</h2>
+                        <p>Tệp tin Word của bạn đã sẵn sàng để tải về máy tính.</p>
+                    </div>
+
+                    <div class="file-preview-card success-card">
+                        <div class="file-icon-box docx">
+                            <i data-lucide="file-digit"></i>
+                        </div>
+                        <div class="file-details">
+                            <span id="output-file-name" class="file-name">tailieu.docx</span>
+                            <span class="file-status-badge">Sẵn sàng tải xuống</span>
+                        </div>
+                    </div>
+
+                    <div class="success-actions">
+                        <a id="download-link" href="#" class="btn btn-primary btn-glow download-btn">
+                            <i data-lucide="download" class="btn-icon"></i>
+                            <span>Tải tệp Word xuống</span>
+                        </a>
+                        <button id="convert-another-btn" class="btn btn-outline">
+                            <i data-lucide="refresh-cw" class="btn-icon"></i>
+                            <span>Chuyển đổi tệp khác</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error Notification -->
+                <div id="error-toast" class="error-toast">
+                    <i data-lucide="alert-triangle" class="error-toast-icon"></i>
+                    <span id="error-message" class="error-toast-message">Đã xảy ra lỗi hệ thống!</span>
+                    <button id="close-toast-btn" class="close-toast-btn">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <section class="features-section">
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="layout"></i>
+                    </div>
+                    <h3>Giữ nguyên bố cục</h3>
+                    <p>Định dạng cột, bảng biểu, khoảng cách lề và các khối văn bản được dựng lại chuẩn xác.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3>Bảo mật tối đa</h3>
+                    <p>Tệp tin của bạn được xử lý trực tiếp trên server nội bộ và bị xóa tự động sau 5 phút.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3>Tốc độ nhanh chóng</h3>
+                    <p>Công cụ chuyển đổi được tối ưu hóa giúp hoàn thành công việc chỉ trong vài giây.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 DocuShift Converter. Phát triển trên nền tảng Flask & pdf2docx.</p>
+        </footer>
+    </div>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <!-- Custom JavaScript Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>
