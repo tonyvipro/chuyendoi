@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Nếu chạy cục bộ (localhost hoặc 127.0.0.1), tự động trỏ về Flask local tại cổng 5000.
     // Nếu deploy online, hãy thay thế URL dưới đây bằng URL Backend thực tế của bạn (trên Render/Railway/VPS).
     const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
-    const PROD_API_URL = 'https://your-backend-api.onrender.com'; // <-- THAY THẾ URL BACKEND CỦA BẠN TẠI ĐÂY
+    const PROD_API_URL = 'https://chuyendoi-pdf-backend.onrender.com'; // <-- THAY THẾ URL BACKEND CỦA BẠN TẠI ĐÂY
     const API_BASE = isLocal ? 'http://127.0.0.1:5000' : PROD_API_URL;
 
     let selectedFile = null;
